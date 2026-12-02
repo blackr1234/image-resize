@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f8">
+  <title>Image Resizer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar"><h1>Image Resizer</h1></header>
+
+  <main class="workspace">
+    <section class="panel" aria-labelledby="source-title">
+      <div class="panel-heading">
+        <h2 id="source-title">Original</h2>
+        <div id="source-meta" class="meta" hidden>
+          <span id="source-info"></span>
+          <button id="change" type="button" class="link">Change</button>
+        </div>
+      </div>
+
+      <div id="drop" class="stage dropzone" tabindex="0" role="button"
+           aria-label="Choose an image or drop one here">
+        <div id="drop-empty" class="empty">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 32V10m0 0-9 9m9-9 9 9M8 32v6a2 2 0 0 0 2 2h28a2 2 0 0 0 2-2v-6"/>
+          </svg>
+          <p>Drop an image here or <span>browse</span></p>
+          <small>JPEG, PNG, WebP, GIF</small>
+        </div>
+        <img id="thumb" alt="Original image preview" hidden>
+      </div>
+      <input id="file" type="file" accept="image/*" hidden>
+
+      <div id="controls" class="controls" hidden>
+        <label>Width (px)<input id="w" type="number" min="1" step="1" value="1280" inputmode="numeric"></label>
+        <label>Height (px)<input id="h" type="number" min="1" step="1" value="768" inputmode="numeric"></label>
+        <label>Format<select id="fmt">
+          <option value="image/jpeg">JPEG</option>
+          <option value="image/webp">WebP</option>
+          <option value="image/png">PNG</option>
+        </select></label>
+        <label>JPEG subsampling<select id="subsampling">
+          <option value="444">4:4:4</option>
+          <option value="422">4:2:2</option>
+          <option value="420" selected>4:2:0</option>
+        </select></label>
+        <label id="quality-field">Quality <span class="range-row"><input id="q" type="range" min="10" max="100" step="10" value="100"><output id="qv" for="q">50%</output></span></label>
+        <p id="limits" class="note"></p>
+      </div>
+    </section>
+
+    <div class="action">
+      <button id="go" type="button" class="primary" hidden>Resize</button>
+    </div>
+
+    <section class="panel" aria-labelledby="result-title">
+      <div class="panel-heading">
+        <h2 id="result-title">Resized</h2>
+        <div id="result-meta" class="meta" hidden>
+          <span id="result-info"></span>
+          <a id="download" class="button" href="#" download>Download</a>
+        </div>
+      </div>
+      <div class="stage result-stage">
+        <p id="result-empty" class="empty">Your resized image will appear here.</p>
+        <img id="out" alt="Resized image" hidden>
+      </div>
+    </section>
+  </main>
+
+  <script src="jpeg-encoder.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
